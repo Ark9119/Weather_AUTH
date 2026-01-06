@@ -1,12 +1,12 @@
-"""Pydantic схемы для валидации данных."""
 from pydantic import BaseModel, Field
 from typing import Optional
-from sqlalchemy import Column
 
 
 class UserCreate(BaseModel):
     """Схема для создания пользователя."""
-    username: str = Field(..., min_length=3, max_length=100, description="Имя пользователя")
+    username: str = Field(
+        ..., min_length=3, max_length=100, description="Имя пользователя"
+    )
     password: str = Field(..., min_length=6, description="Пароль")
     city: str = Field(..., max_length=100, description="Город")
 

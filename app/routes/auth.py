@@ -1,4 +1,3 @@
-"""Эндпоинты для аутентификации."""
 from datetime import timedelta
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
@@ -11,6 +10,7 @@ from ..auth import (
     create_access_token,
     ACCESS_TOKEN_EXPIRE_MINUTES
 )
+
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 

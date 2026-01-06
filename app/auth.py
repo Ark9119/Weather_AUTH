@@ -1,4 +1,3 @@
-"""Модуль для работы с аутентификацией и JWT токенами."""
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 from jose import jwt
