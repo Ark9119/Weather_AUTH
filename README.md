@@ -2,6 +2,12 @@
 
 Микросервис для аутентификации пользователей и хранения их городов. Использует FastAPI, SQLAlchemy и JWT токены.
 
+## Все проекты экосистемы
+https://github.com/Ark9119/Weather_AUTH
+https://github.com/Ark9119/Weather
+https://github.com/Ark9119/Weather_bot
+https://github.com/Ark9119/Weather_web
+
 ## Описание
 
 Этот микросервис предоставляет:
