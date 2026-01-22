@@ -3,10 +3,10 @@
 Микросервис для аутентификации пользователей и хранения их городов. Использует FastAPI, SQLAlchemy и JWT токены.
 
 ## Все проекты экосистемы
-https://github.com/Ark9119/Weather_AUTH
-https://github.com/Ark9119/Weather
-https://github.com/Ark9119/Weather_bot
-https://github.com/Ark9119/Weather_web
+- https://github.com/Ark9119/Weather_AUTH
+- https://github.com/Ark9119/Weather
+- https://github.com/Ark9119/Weather_bot
+- https://github.com/Ark9119/Weather_web
 
 ## Описание
 
@@ -16,12 +16,15 @@ https://github.com/Ark9119/Weather_web
 - JWT токены для авторизации
 - API для получения города пользователя другими микросервисами
 
+## Лицензия: 
+[![License](https://img.shields.io/badge/License-View-blue)](LICENSE)
+
 ## Установка
 
 1. Создайте виртуальное окружение:
 ```bash
 python -m venv venv
-source venv/bin/activate  # На Windows: venv\Scripts\activate
+source venv/bin/activate
 ```
 
 2. Установите зависимости:
@@ -44,6 +47,27 @@ uvicorn app.main:app --reload --port 8002
 Сервис будет доступен по адресу: http://127.0.0.1:8002
 
 Документация API доступна по адресу: http://127.0.0.1:8002/docs
+
+## Запуск в Docker
+
+1. Создайте файл `.env` на основе примера:
+```bash
+cp env.example .env
+```
+
+2. Обязательно измените `SECRET_KEY` в `.env` файле на безопасный случайный ключ!
+
+3. Соберите и запустите контейнер:
+```bash
+docker compose up --build -d
+```
+
+4. Сервис будет доступен по адресу: http://localhost:8002
+
+5. Для остановки:
+```bash
+docker compose down
+```
 
 ## API Эндпоинты
 

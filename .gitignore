@@ -52,6 +52,10 @@ CHANGES_INDEX.md
 copy README.md
 ARCHITECTURE.md
 SUMMARY.md
+DOCKER_RECOMMENDATIONS.md
+DATABASE_ACCESS_GUIDE.md
 Weather/
 Weather_bot/
 Weather_web/
+RECOMENDATIONS
+analytics.py

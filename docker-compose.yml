@@ -1,0 +1,41 @@
+services:
+  weather_auth:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: weather_auth:latest
+    container_name: weather_auth
+    ports:
+      - "8002:8002"
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - ./weather_auth.db:/app/weather_auth.db  # Монтируем SQLite базу данных
+    depends_on:
+      db:
+        condition: service_healthy
+  
+  db:
+    image: postgres:15-alpine
+    container_name: weather_auth_db
+    environment:
+      POSTGRES_DB: weather_auth
+      POSTGRES_USER: weather_auth_user
+      POSTGRES_PASSWORD: weather_auth_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U weather_auth_user -d weather_auth"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres_data:
+    # Флаг --rm не требуется, так как при выполнении `docker compose down`
+    # контейнеры автоматически удаляются
+
+# docker compose up --build -d
+# docker compose down
